@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMSGESTION V3.3 — Ventes, stock, dettes, bénéfice</title>
+<meta name="description" content="AMSGESTION, l'application simple des boutiques du Niger : ventes, stock, dettes et bénéfice sur le téléphone. Essai gratuit 14 jours. AMS Maison de Business, Yantala, Niamey.">
+<link rel="icon" href="icon-512.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--violet:#6d28d9;--violet-fonce:#4c1d95;--violet-clair:#ede9fe;--orange:#f28c13;--encre:#211631;--gris:#5f5870;--ligne:#e7e1f2}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--encre);background:#fff;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--ligne);position:sticky;top:0;background:rgba(255,255,255,.96)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.bar img{height:42px;width:auto}
+.bar a.tel{font-weight:800;color:var(--violet-fonce);text-decoration:none;white-space:nowrap}
+.hero{padding:56px 0 40px;text-align:center;background:linear-gradient(180deg,var(--violet-clair),#fff)}
+.badge{display:inline-block;background:#fff;border:1px solid var(--ligne);color:var(--violet-fonce);font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px}
+.hero img.logo{width:min(340px,80vw);margin:22px auto 6px;display:block}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.12;color:var(--violet-fonce);letter-spacing:-.5px}
+h1 .o{color:var(--orange)}
+.sous{max-width:680px;margin:16px auto 0;font-size:18px;color:var(--gris)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-weight:900;font-size:16px;padding:15px 24px;border-radius:14px}
+.btn-v{background:var(--violet);color:#fff}
+.btn-o{background:var(--orange);color:#fff}
+.btn-blanc{background:#fff;color:var(--violet-fonce);border:2px solid var(--violet)}
+.note{margin-top:14px;font-size:14px;color:var(--gris)}
+section{padding:48px 0}
+h2{font-size:clamp(24px,4vw,34px);color:var(--violet-fonce);text-align:center;letter-spacing:-.3px}
+.intro{text-align:center;color:var(--gris);max-width:640px;margin:10px auto 30px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.carte{border:1px solid var(--ligne);border-radius:18px;padding:22px;background:#fff}
+.carte .ic{width:46px;height:46px;border-radius:12px;background:var(--violet-clair);display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:12px}
+.carte h3{font-size:17px;color:var(--violet-fonce);margin-bottom:6px}
+.carte p{font-size:15px;color:var(--gris)}
+.fond{background:#faf8fe;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.etape{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:22px}
+.etape .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;align-items:center;justify-content:center;margin-bottom:10px}
+.etape h3{color:var(--violet-fonce);margin-bottom:6px}
+.etape p,.etape li{font-size:15px;color:var(--gris)}
+.etape ul{margin-left:18px}
+.prix{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:stretch}
+.plan{border:1px solid var(--ligne);border-radius:18px;padding:24px;text-align:center;background:#fff}
+.plan.pop{border:2px solid var(--violet)}
+.plan .tag{display:inline-block;background:var(--orange);color:#fff;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.plan h3{color:var(--gris);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.plan .montant{font-size:32px;font-weight:900;color:var(--violet-fonce);margin:8px 0 2px}
+.plan p{font-size:14px;color:var(--gris)}
+.essai{text-align:center;margin-top:22px;font-weight:800;color:var(--violet-fonce)}
+.alerte{max-width:760px;margin:26px auto 0;background:#fff7e6;border:1px solid #f5d9a8;border-radius:14px;padding:16px 20px;font-size:15px;color:#7a4a08}
+.final{background:var(--violet-fonce);color:#fff;text-align:center;padding:52px 0}
+.final h2{color:#fff}
+.final p{color:#ddd3f5;max-width:600px;margin:12px auto 26px}
+footer{padding:28px 0;text-align:center;color:var(--gris);font-size:14px}
+footer img{height:38px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<img src="logo-amsgestion-v7.png" alt="AMSGESTION">
+<a class="tel" href="https://wa.me/22795101021">WhatsApp : 95 10 10 21</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<span class="badge">Version 3.3 · Essai gratuit 14 jours</span>
+<img class="logo" src="logo-amsgestion-v7.png" alt="AMSGESTION — Ventes, stock, dettes, bénéfice">
+<h1>Toute ta boutique,<br><span class="o">sous contrôle.</span></h1>
+<p class="sous">AMSGESTION aide les boutiques du Niger à suivre les ventes, le stock, les dettes et le bénéfice, simplement sur le téléphone. Fini le cahier perdu et les comptes flous le soir.</p>
+<div class="cta">
+<a class="btn btn-v" href="ams-gestion.apk" download>📱 Télécharger pour Android</a>
+<a class="btn btn-o" href="app/">🍎 Ouvrir sur iPhone / Web</a>
+<a class="btn btn-blanc" href="https://wa.me/22795101021?text=Bonjour%20AMS%2C%20je%20veux%20essayer%20AMSGESTION">💬 WhatsApp 95 10 10 21</a>
+</div>
+<p class="note">Android : installe par-dessus l'ancienne version, sans désinstaller, pour garder tes données.</p>
+</div></div>
+
+<section><div class="wrap">
+<h2>Ce qu'AMSGESTION fait pour ta boutique</h2>
+<p class="intro">Complet en profondeur, simple à l'écran : l'essentiel du jour dès l'accueil.</p>
+<div class="grille">
+<div class="carte"><div class="ic">🧾</div><h3>Ventes et reçu complet</h3><p>Plusieurs produits pour un même client, réductions par produit ou sur le total, monnaie calculée, reçu final complet en PDF WhatsApp.</p></div>
+<div class="carte"><div class="ic">📦</div><h3>Stock toujours à jour</h3><p>Quantités, photos, alertes de stock faible et recherche rapide pour savoir ce qui reste en rayon.</p></div>
+<div class="carte"><div class="ic">🔴</div><h3>Dettes suivies en couleur</h3><p>Pas payé, payé en partie, payé en totalité : reste à payer automatique, historique et rappels WhatsApp.</p></div>
+<div class="carte"><div class="ic">📊</div><h3>Bénéfice clair</h3><p>Ventes du jour, bénéfice du mois, bilan du soir : tu sais enfin ce que ta boutique gagne vraiment.</p></div>
+<div class="carte"><div class="ic">✏️</div><h3>Correction contrôlée</h3><p>Une vente peut être corrigée après enregistrement, mais la raison est obligatoire et gardée dans l'historique.</p></div>
+<div class="carte"><div class="ic">🏭</div><h3>Production et coûts</h3><p>Pour celles et ceux qui fabriquent : matières premières, coût de revient, marge et prix conseillé.</p></div>
+</div>
+</div></section>
+
+<section class="fond"><div class="wrap">
+<h2>Installer en 1 minute</h2>
+<p class="intro">Choisis ton téléphone, c'est le même AMSGESTION.</p>
+<div class="etapes">
+<div class="etape"><span class="num">1</span><h3>Android</h3><p>Touche « Télécharger pour Android », ouvre le fichier et installe. Si tu as déjà AMSGESTION, installe par-dessus, sans désinstaller.</p></div>
+<div class="etape"><span class="num">2</span><h3>iPhone</h3><ul><li>Ouvre « Ouvrir sur iPhone / Web » dans <strong>Safari</strong></li><li>Touche <strong>Partager</strong></li><li>Choisis <strong>« Sur l'écran d'accueil »</strong></li></ul></div>
+<div class="etape"><span class="num">3</span><h3>Ordinateur</h3><p>Ouvre la version web dans ton navigateur et travaille sur grand écran, avec les mêmes fonctions.</p></div>
+</div>
+<div class="alerte"><strong>Important :</strong> tes données restent sur ton appareil, il n'y a pas encore de synchronisation automatique entre téléphone et ordinateur. Fais régulièrement une sauvegarde dans l'application (Plus → Sauvegarde) pour ne rien perdre.</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Des prix pensés pour les boutiques d'ici</h2>
+<p class="intro">Commence gratuitement, paie seulement si AMSGESTION t'aide vraiment.</p>
+<div class="prix">
+<div class="plan"><h3>1 mois</h3><div class="montant">5 000 F</div><p>Pour démarrer</p></div>
+<div class="plan pop"><span class="tag">Le plus choisi</span><h3>3 mois</h3><div class="montant">12 000 F</div><p>4 000 F par mois</p></div>
+<div class="plan"><h3>6 mois</h3><div class="montant">21 000 F</div><p>3 500 F par mois</p></div>
+<div class="plan"><h3>1 an</h3><div class="montant">36 000 F</div><p>3 000 F par mois</p></div>
+</div>
+<p class="essai">Essai gratuit 14 jours, sans payer. Installation + formation : 15 000 F une seule fois, offerte aux 3 premières boutiques pilotes.</p>
+</div></section>
+
+<div class="final"><div class="wrap">
+<h2>Prêt à mieux gérer ta boutique ?</h2>
+<p>Écris-nous sur WhatsApp, on t'aide à installer AMSGESTION et à enregistrer ton premier stock.</p>
+<a class="btn btn-o" href="https://wa.me/22795101021?text=Bonjour%20AMS%2C%20je%20veux%20essayer%20AMSGESTION">💬 Écrire sur WhatsApp : 95 10 10 21</a>
+</div></div>
+
+<footer><div class="wrap">
+<img src="logo-amsgestion-v7.png" alt="AMSGESTION"><br>
+AMS Maison de Business · Yantala, Niamey, Niger<br>
+Votre Plaisir, Notre Priorité
+</div></footer>
+</body>
+</html>

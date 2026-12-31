@@ -1,0 +1,6 @@
+{
+  "name": "amsgestion",
+  "version": "3.3.0",
+  "private": true,
+  "scripts": { "build": "node build.mjs" }
+}
